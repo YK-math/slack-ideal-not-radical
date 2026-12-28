@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A polytope whose slack ideal is not radical"
+  description: >-
+    There is a polytope of dimension 14 with 18 vertices and 228 facets whose slack ideal is not a radical ideal. This
+    gives a negative answer to the first question in Problem 6.1 of Gouveia, Macchia, Thomas and Wiebe.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.CO, math.AC, math.AG]
+  msc2020: [52B99, 13P99, 14P10, 52B35]
+
+sources:
+  - title: "Informal proof generated with the AI system Astra 6.3 (unpublished)"
+    type: other
+    relationship: adapts
+    note: "Theorem 1 of the note without the projective uniqueness. Theorem 2 of the note is not formalized."
+  - title: "Projectively unique polytopes and toric slack ideals"
+    type: paper
+    relationship: background
+    url: "https://arxiv.org/abs/1808.01692"
+    note: "J. Gouveia, A. Macchia, R. R. Thomas and A. Wiebe. It contains the definition of the slack ideal and Problem 6.1."
+  - title: "Absolute incidence theorems and tilings"
+    type: paper
+    relationship: background
+    url: "https://arxiv.org/abs/2512.14316"
+    note: "L. Kuehne and M. Larson. Section 4 contains the configuration of 12 points, due to Corey and Luber, with a non-reduced realization space, from which the polytope is built."
+
+status:
+  scope: >-
+    The existence of the polytope, its dimension, the number of its vertices and facets, and the failure of the radical
+    property for the saturated slack ideal over the complex numbers are proved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Astra 6.3"]
+      framework: "Astra"
+      tool_setup: "AI-generated theorems and informal proof"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Lean definitions, statements, and proofs; literature check; preparation of the Challenge, Solution, and
+        metadata files
+  notes: >-
+    The theorems, the proofs, the Lean code, and this documentation were produced primarily by AI systems
+    at the request of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    The rows of the slack matrix are indexed by the extreme points of the polytope and the columns by its facets, defined
+    as the nonempty exposed faces of codimension one. The ideal is saturated by the product of all variables, as in the
+    paper. The projective uniqueness of the polytope and the minimality statements of the informal note are not formalized.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system compared the formal statements with the informal theorems. No human expert has reviewed the work, and it
+    has not been peer reviewed.
+
+alignment:
+  namespace: SlackRadical
+  statements:
+    - source: "Theorem 1 of the note, the polytope and its non-radical slack ideal"
+      lean: "SlackRadical.exists_slackIdeal_not_radical"
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."
